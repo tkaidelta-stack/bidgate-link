@@ -26,7 +26,15 @@
   var ok = /^#\/(bid-notices|pre-specs)\?q=[A-Za-z0-9%._-]{1,80}$/.test(h);
   var to = SITE + '/' + (ok ? h : '');
   document.getElementById('go').href = to;
-  location.replace(to);
+  if (/KAKAOTALK/i.test(navigator.userAgent)) {
+    // 카카오톡 안 브라우저는 휴대폰에 설치한 사설 인증서를 믿지 않아 경고가 난다 → 기본 브라우저(Chrome·Safari 등)로 이 페이지를 다시 연다
+    var ext = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.origin + location.pathname + (ok ? h : ''));
+    document.querySelector('h1').textContent = '기본 브라우저에서 엽니다…';
+    document.getElementById('go').href = ext;
+    location.href = ext;
+  } else {
+    location.replace(to);
+  }
 </script>
 </body>
 </html>
