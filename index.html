@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>비드게이트로 이동</title>
+<style>
+  body{margin:0;font:16px/1.6 -apple-system,"Noto Sans KR",sans-serif;background:#f6f7f9;color:#222}
+  main{max-width:480px;margin:18vh auto 0;padding:0 16px;text-align:center}
+  a.btn{display:inline-block;margin-top:16px;padding:12px 22px;border-radius:8px;background:#2f6fed;color:#fff;text-decoration:none}
+  p.hint{color:#666;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+  <h1 style="font-size:20px">비드게이트로 이동합니다…</h1>
+  <p class="hint">비드게이트는 회사 안에서만 열립니다.<br>열리지 않으면 회사 와이파이에 연결한 뒤 다시 눌러 주세요.</p>
+  <a class="btn" id="go" href="#">비드게이트 열기</a>
+</main>
+<script>
+  // 카카오 알림 링크용 중간 이동 페이지. 카카오는 사설 IP 주소를 링크 도메인으로 등록받지 않아서,
+  // 이 공개 주소로 받은 뒤 사내 비드게이트로 넘긴다. 이동할 곳은 아래 주소로 고정하고, 화면 경로(#/...)만 넘긴다.
+  var SITE = 'https://192.168.1.235';
+  var h = location.hash;
+  var ok = /^#\/(bid-notices|pre-specs)\?q=[A-Za-z0-9%._-]{1,80}$/.test(h);
+  var to = SITE + '/' + (ok ? h : '');
+  document.getElementById('go').href = to;
+  location.replace(to);
+</script>
+</body>
+</html>
